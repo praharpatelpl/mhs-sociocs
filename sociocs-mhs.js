@@ -75,8 +75,8 @@
   /* ---- v2-1: quick-reply buttons (only fill the box; person still presses send) ---- */
   function setText(ta, text) {
     var cur = ta.value || "";
-    var sig = cur.replace(/^[\s\S]*?(\n- [^\n]+)$/, "$1");
-    if (sig === cur) sig = "";
+    var m = cur.match(/\n- [^\n]+$/);
+    var sig = m ? m[0] : "";
     var setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
     setter.call(ta, text + sig);
     ta.dispatchEvent(new Event("input", { bubbles: true }));
@@ -125,7 +125,8 @@
       if (r.getAttribute("data-mhs-age") !== lvl) {
         r.setAttribute("data-mhs-age", lvl);
         r.style.borderLeftColor = lvl === "red" ? "#b3261e" : lvl === "amber" ? "#f29428" : "";
-        r.style.backgroundColor = lvl === "red" ? "#fdecea" : "";
+        r.style.backgroundColor = lvl === "red" ? "#f9d4d0" : "";
+        r.style.borderLeftWidth = lvl === "red" ? "4px" : "";
       }
     });
   }
