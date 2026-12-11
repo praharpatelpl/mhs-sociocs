@@ -124,9 +124,10 @@
       var lvl = h === null ? "" : h >= 24 ? "red" : h >= 2 ? "amber" : "";
       if (r.getAttribute("data-mhs-age") !== lvl) {
         r.setAttribute("data-mhs-age", lvl);
-        r.style.borderLeftColor = lvl === "red" ? "#b3261e" : lvl === "amber" ? "#f29428" : "";
-        r.style.backgroundColor = lvl === "red" ? "#f9d4d0" : "";
-        r.style.borderLeftWidth = lvl === "red" ? "4px" : "";
+        var st = r.style;
+        ["border-left-color", "background-color", "border-left-width"].forEach(function (k) { st.removeProperty(k); });
+        if (lvl === "red") { st.setProperty("border-left-color", "#b3261e", "important"); st.setProperty("background-color", "#f9d4d0", "important"); st.setProperty("border-left-width", "4px", "important"); }
+        else if (lvl === "amber") { st.setProperty("border-left-color", "#f29428", "important"); st.setProperty("border-left-width", "4px", "important"); }
       }
     });
   }
